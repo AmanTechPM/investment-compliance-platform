@@ -1,0 +1,156 @@
+# Rules as code for the synthetic firm.
+#
+# Every rule cites the obligation it implements (source) and says when it is in force. Offering documents and
+# internal policies are synthetic and labelled as such. Changing this file is a rule change: it goes through review,
+# the backtest (`icp bench pretrade`) shows its effect on last quarter's orders, and the version number goes up.
+
+[[rule]]
+id = "FIRM-RESTRICTED"
+name = "Restricted list"
+type = "restricted_list"
+severity = "block"
+source = "Firm information-barrier policy (synthetic): no trading in a restricted issuer, in any instrument"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "FIRM-GREY"
+name = "Grey-list review"
+type = "grey_list"
+severity = "review"
+source = "Firm information-barrier policy (synthetic): orders in grey-list issuers need compliance pre-clearance"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "FIRM-OWN-14.9"
+name = "Firm-wide ownership below 15%"
+type = "ownership_limit"
+severity = "block"
+params = { max_pct_outstanding = 14.9 }
+source = "Firm policy (synthetic): stay below 15% of any issuer's shares outstanding, across all funds"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "FIRM-FAT-FINGER"
+name = "Single-order notional limit"
+type = "max_order_notional"
+severity = "block"
+overridable = true
+params = { max_usd = 250_000_000 }
+source = "Trading controls policy (synthetic): orders above USD 250m need compliance approval"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "FIRM-LOCATE"
+name = "Locate before a short sale"
+type = "short_locate"
+severity = "block"
+source = "Short-sale policy (synthetic), reflecting the locate requirement in SEC Regulation SHO Rule 203(b)(1) and the covering requirement in EU SSR Article 12"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "FIRM-DISCLOSURE"
+name = "Disclosure thresholds and legal holding limits"
+type = "disclosure_headroom"
+severity = "block"
+source = "Exchange Act section 13(d) and Rules 13d-1/13d-2; EU SSR Articles 5-6; UK Short Selling Regulations 2025; SEBI SAST Regulation 29; India NDI Rules Schedule II (FPI investor-group limit)"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "FIRM-POSITION-LIMITS"
+name = "Futures position limits"
+type = "position_limit"
+severity = "block"
+source = "Position-limit policy (synthetic levels), modelled on the account aggregation in CFTC 17 CFR Part 150"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "GEF-ISSUER-10"
+name = "Global Equity Fund: 10% of NAV per issuer"
+type = "issuer_concentration"
+severity = "block"
+overridable = true
+funds = ["GEF"]
+params = { max_pct_nav = 10.0 }
+source = "GEF offering memorandum, investment restriction 3(a) (synthetic)"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "EOF-UCITS-10"
+name = "UCITS: 10% of NAV per issuer"
+type = "issuer_concentration"
+severity = "block"
+funds = ["EOF"]
+params = { max_pct_nav = 10.0 }
+source = "UCITS Directive 2009/65/EC, Article 52(2)"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "EOF-UCITS-5-40"
+name = "UCITS: holdings above 5% together at most 40%"
+type = "aggregate_concentration"
+severity = "block"
+funds = ["EOF"]
+params = { threshold_pct_nav = 5.0, max_aggregate_pct_nav = 40.0 }
+source = "UCITS Directive 2009/65/EC, Article 52(2)"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "EOF-NO-CDS"
+name = "European Opportunities: no credit default swaps"
+type = "prohibited_asset_class"
+severity = "block"
+funds = ["EOF"]
+params = { asset_classes = ["cds"] }
+source = "EOF prospectus, investment restriction 4.1 (synthetic)"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "EOF-COUNTRY-35"
+name = "European Opportunities: 35% of NAV per country"
+type = "country_cap"
+severity = "block"
+funds = ["EOF"]
+params = { max_pct_nav = 35.0 }
+source = "EOF prospectus, investment restriction 4.3 (synthetic)"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "CRD-ISSUER-7"
+name = "Credit Opportunities: 7% of NAV per issuer"
+type = "issuer_concentration"
+severity = "block"
+funds = ["CRD"]
+params = { max_pct_nav = 7.0 }
+source = "CRD investment committee limits, 2025 (synthetic)"
+effective_from = 2020-01-01
+effective_to = 2026-08-31
+
+[[rule]]
+id = "CRD-ISSUER-5"
+name = "Credit Opportunities: 5% of NAV per issuer"
+type = "issuer_concentration"
+severity = "block"
+funds = ["CRD"]
+params = { max_pct_nav = 5.0 }
+source = "CRD investment committee resolution, June 2026 (synthetic): the issuer limit falls from 7% to 5% on 1 September"
+effective_from = 2026-09-01
+
+[[rule]]
+id = "QNT-SECTOR-30"
+name = "Systematic: 30% of NAV per sector"
+type = "sector_cap"
+severity = "warn"
+funds = ["QNT"]
+params = { max_pct_nav = 30.0 }
+source = "QNT risk limits (synthetic)"
+effective_from = 2020-01-01
+
+[[rule]]
+id = "IN-ISSUER-10"
+name = "India funds: 10% of NAV per issuer"
+type = "issuer_concentration"
+severity = "block"
+funds = ["IN1", "IN2"]
+params = { max_pct_nav = 10.0 }
+source = "India fund offering documents, investment restriction 2 (synthetic)"
+effective_from = 2020-01-01

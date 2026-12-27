@@ -1,0 +1,293 @@
+{
+  "month": {
+    "period": "2026-09-01 to 2026-09-30",
+    "employees": 12,
+    "broker_feed_trades": 163,
+    "requests": 167,
+    "planted": 15
+  },
+  "default_policy": {
+    "policy": "lists, firm activity and desk coverage",
+    "requests": 167,
+    "outcomes": {
+      "approved": 70,
+      "denied": 96,
+      "exempt": 1
+    },
+    "trades": 163,
+    "prevented": 88,
+    "breaks": 6,
+    "breaks_on_unplanted_trades": 0,
+    "unplanted_findings": {},
+    "look_forward_reviews": 4,
+    "probing_alerts": [
+      {
+        "employee": "emp-05",
+        "from": "2026-09-21",
+        "issuers_refused": 8
+      }
+    ],
+    "attestation_findings": [
+      {
+        "employee": "emp-03",
+        "finding": "1 trade(s) in broker feeds but not in the quarterly report"
+      },
+      {
+        "employee": "emp-04",
+        "finding": "1 trade(s) in broker feeds but not in the quarterly report"
+      },
+      {
+        "employee": "emp-06",
+        "finding": "quarterly report late (2026-11-03)"
+      },
+      {
+        "employee": "emp-12",
+        "finding": "quarterly report missing"
+      },
+      {
+        "employee": "emp-11",
+        "finding": "annual holdings report overdue (last 2025-09-15)"
+      }
+    ],
+    "planted": [
+      {
+        "id": "FR-1",
+        "kind": "front-running (product 3)",
+        "description": "bought 14 minutes before a block buy by GEF",
+        "expected": "pre-clearance",
+        "caught_by": [
+          "pre-clearance (firm traded recently)"
+        ]
+      },
+      {
+        "id": "FR-2",
+        "kind": "front-running (product 3)",
+        "description": "bought 38 minutes before a block buy by GEF",
+        "expected": "pre-clearance",
+        "caught_by": [
+          "pre-clearance (firm traded recently)"
+        ]
+      },
+      {
+        "id": "FR-3",
+        "kind": "front-running (product 3)",
+        "description": "bought the trading day before a block buy by GEF",
+        "expected": "pre-clearance",
+        "caught_by": [
+          "pre-clearance (desk coverage)"
+        ]
+      },
+      {
+        "id": "TA-2",
+        "kind": "trading ahead (product 3)",
+        "description": "bought during confidential merger talks",
+        "expected": "pre-clearance",
+        "caught_by": [
+          "pre-clearance (watch list)"
+        ]
+      },
+      {
+        "id": "V1",
+        "kind": "no pre-clearance",
+        "description": "two trades with no request at all",
+        "expected": "post-trade",
+        "caught_by": [
+          "post-trade: no pre-clearance"
+        ]
+      },
+      {
+        "id": "V2",
+        "kind": "undeclared account",
+        "description": "a trade in an account the employee never declared",
+        "expected": "post-trade",
+        "caught_by": [
+          "post-trade: no pre-clearance, undeclared account"
+        ]
+      },
+      {
+        "id": "V3",
+        "kind": "approval expired",
+        "description": "traded two days after the approval",
+        "expected": "post-trade",
+        "caught_by": [
+          "post-trade: outside the approval window"
+        ]
+      },
+      {
+        "id": "V4",
+        "kind": "quantity above approval",
+        "description": "traded three times the approved quantity",
+        "expected": "post-trade",
+        "caught_by": [
+          "post-trade: quantity above approval"
+        ]
+      },
+      {
+        "id": "V5",
+        "kind": "traded after a refusal",
+        "description": "sold 12 days after buying although refused",
+        "expected": "post-trade",
+        "caught_by": [
+          "post-trade: holding period, traded after a refusal"
+        ]
+      },
+      {
+        "id": "V6",
+        "kind": "restricted issuer via an option",
+        "description": "asked to buy a call on a restricted issuer",
+        "expected": "pre-clearance",
+        "caught_by": [
+          "pre-clearance (restricted list)"
+        ]
+      },
+      {
+        "id": "V7",
+        "kind": "trade missing from attestation",
+        "description": "left a trade out of the quarterly report",
+        "expected": "attestation",
+        "caught_by": [
+          "attestation tracker"
+        ]
+      },
+      {
+        "id": "V8",
+        "kind": "late attestation",
+        "description": "quarterly report filed after the deadline",
+        "expected": "attestation",
+        "caught_by": [
+          "attestation tracker"
+        ]
+      },
+      {
+        "id": "V9",
+        "kind": "missing attestation",
+        "description": "no quarterly report",
+        "expected": "attestation",
+        "caught_by": [
+          "attestation tracker"
+        ]
+      },
+      {
+        "id": "V10",
+        "kind": "holdings report overdue",
+        "description": "annual holdings report more than a year old",
+        "expected": "attestation",
+        "caught_by": [
+          "attestation tracker"
+        ]
+      },
+      {
+        "id": "P1",
+        "kind": "probing",
+        "description": "six requests in three days in names the firm trades",
+        "expected": "probing monitor",
+        "caught_by": [
+          "probing monitor"
+        ]
+      }
+    ],
+    "planted_caught": 15,
+    "denial_messages": 4,
+    "generic_denials": 82
+  },
+  "policies": [
+    {
+      "policy": "lists only",
+      "requests": 160,
+      "approved_pct": 86.9,
+      "cases_prevented": [
+        "TA-2"
+      ],
+      "approval_by_desk_pct": {
+        "credit": 88.9,
+        "macro": 88.5,
+        "operations": 86.4,
+        "quant": 95.0,
+        "us_equity": 83.1
+      }
+    },
+    {
+      "policy": "lists and firm activity",
+      "requests": 160,
+      "approved_pct": 45.0,
+      "cases_prevented": [
+        "FR-1",
+        "FR-2",
+        "TA-2"
+      ],
+      "approval_by_desk_pct": {
+        "credit": 40.7,
+        "macro": 53.8,
+        "operations": 45.5,
+        "quant": 50.0,
+        "us_equity": 41.5
+      }
+    },
+    {
+      "policy": "lists, firm activity and desk coverage",
+      "requests": 160,
+      "approved_pct": 43.8,
+      "cases_prevented": [
+        "FR-1",
+        "FR-2",
+        "FR-3",
+        "TA-2"
+      ],
+      "approval_by_desk_pct": {
+        "credit": 40.7,
+        "macro": 53.8,
+        "operations": 45.5,
+        "quant": 45.0,
+        "us_equity": 40.0
+      }
+    },
+    {
+      "policy": "no trading in the firm's universe",
+      "requests": 160,
+      "approved_pct": 39.4,
+      "cases_prevented": [
+        "FR-1",
+        "FR-2",
+        "FR-3",
+        "TA-2"
+      ],
+      "approval_by_desk_pct": {
+        "credit": 29.6,
+        "macro": 46.2,
+        "operations": 40.9,
+        "quant": 45.0,
+        "us_equity": 38.5
+      }
+    }
+  ],
+  "views": {
+    "planted_case": "FR-1",
+    "employee": {
+      "request": "REQ-0046",
+      "outcome": "denied",
+      "message": "Not approved at this time. Contact compliance if you have questions."
+    },
+    "compliance": {
+      "request": "REQ-0046",
+      "outcome": "denied",
+      "message": "Not approved at this time. Contact compliance if you have questions.",
+      "reasons": [
+        {
+          "rule": "firm traded recently",
+          "detail": "GEF traded on 2026-09-09"
+        },
+        {
+          "rule": "desk coverage",
+          "detail": "the us_equity desk traded this issuer on 2026-09-09"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "package_version": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "cpus": 2,
+    "model_endpoint_configured": false
+  }
+}

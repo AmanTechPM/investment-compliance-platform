@@ -1,0 +1,429 @@
+# Inputs to the build-or-buy model and the roadmap (project 7).
+#
+# Two kinds of input sit side by side and must never be confused:
+#
+# - Measured evidence comes from the other products' benchmark reports and from running a candidate configuration
+#   on the same tests. It is not in this file; see src/icp/strategy/evidence.py.
+# - Assumptions are here. Costs are in "units": one unit is the fully loaded cost of one engineer for one year, so
+#   licences are stated in engineer-years too. Every number below is an illustrative assumption for the synthetic
+#   firm, not a market price or a vendor quote. Replace them with quotes and estimates before using the model.
+
+years = 5  # cost horizon
+
+[weights]  # how much each criterion counts; must add up to 1
+effectiveness = 0.30    # measured: how well the option does on the control's own evidence
+cost = 0.20             # five-year cost: one-off build and integration, plus yearly run and licence
+coverage = 0.15         # how much of what the firm needs the option covers beyond the tested control (1 to 5)
+agility = 0.10          # days to change a rule, threshold or mapping when a regulation or policy changes
+time = 0.10             # months until the control is live
+confidentiality = 0.10  # whether sensitive data (lists, orders, employees' trades) stays in the firm
+exit = 0.05             # how easily the firm could leave the option later
+
+# ----------------------------------------------------------------------------------------------------- decisions
+# build and integrate: one-off engineer-years. run: engineers per year. licence: units per year.
+# months: until live. change_days: to change a rule, threshold or mapping. coverage: 1 to 5. data_in_house:
+# 1 = sensitive data stays in the firm, 0.75 = only less sensitive data is shared, 0.5 = core sensitive data is
+# shared with a vendor under contract. exit: 1 (locked in) to 5 (easy to leave). note: why the numbers are what
+# they are.
+
+[[decision]]
+id = "pretrade"
+product = 1
+title = "Pre-trade compliance engine"
+standard = "every restricted-list probe stopped, in every instrument of the issuer"
+
+[[decision.option]]
+id = "keep"
+short = "keep the legacy engine"
+label = "Keep the legacy engine"
+build = 0.0
+integrate = 0.0
+run = 1.5
+licence = 0.4
+months = 0
+change_days = 30
+data_in_house = 1.0
+exit = 3
+coverage = 2
+note = "Equities only, no look-through, no grey list; change requests go to the legacy vendor"
+
+[[decision.option]]
+id = "buy"
+short = "buy a module"
+label = "Buy a compliance module for the order management system (candidate looks through ADRs and listed options only)"
+build = 0.0
+integrate = 1.5
+run = 0.5
+licence = 1.2
+months = 9
+change_days = 60
+data_in_house = 0.5
+exit = 2
+coverage = 5
+note = "Broad library of standard checks; mappings for new instrument types arrive in vendor releases; hosted by the vendor"
+
+[[decision.option]]
+id = "build"
+short = "build"
+label = "Build: the new engine (product 1)"
+build = 3.0
+integrate = 0.5
+run = 1.0
+licence = 0.0
+months = 12
+change_days = 2
+data_in_house = 1.0
+exit = 5
+coverage = 4
+note = "Product 1: the firm's rules as data, look-through across every asset class it trades"
+
+[[decision]]
+id = "disclosure"
+product = 2
+title = "Shares-outstanding data for the disclosure monitor"
+standard = "no missed or false obligation in the quarter"
+
+[[decision.option]]
+id = "buy"
+short = "one vendor"
+label = "One vendor's data as delivered (vendor B)"
+build = 0.0
+integrate = 0.3
+run = 0.5
+licence = 0.6
+months = 3
+change_days = 30
+data_in_house = 1.0
+exit = 4
+coverage = 4
+note = "The monitor's regimes either way; the choice is about the data"
+
+[[decision.option]]
+id = "calendar"
+short = "one vendor + our calendar"
+label = "One vendor (B) plus our corporate-actions calendar"
+build = 0.8
+integrate = 0.3
+run = 0.7
+licence = 0.6
+months = 5
+change_days = 5
+data_in_house = 1.0
+exit = 4
+coverage = 4
+note = "Our corporate-actions calendar corrects the vendor until it catches up"
+
+[[decision.option]]
+id = "dual"
+short = "two vendors + our calendar"
+label = "Two vendors reconciled, our corporate-actions calendar and a review queue"
+build = 1.0
+integrate = 0.5
+run = 0.8
+licence = 1.1
+months = 6
+change_days = 5
+data_in_house = 1.0
+exit = 5
+coverage = 4
+note = "A second licence buys a cross-check when the calendar misses an event"
+
+[[decision]]
+id = "surveillance"
+product = 3
+title = "Trade surveillance"
+standard = "every clear planted case caught within the team's 40 alerts a month, and every data outage flagged"
+
+[[decision.option]]
+id = "buy"
+short = "buy, defaults"
+label = "Buy a surveillance package and run it at its default thresholds"
+build = 0.0
+integrate = 1.0
+run = 0.5
+licence = 1.5
+months = 6
+change_days = 60
+data_in_house = 0.5
+exit = 2
+coverage = 5
+note = "A package's scenario library is broader than six detectors; new logic waits for a vendor release; hosted"
+
+[[decision.option]]
+id = "hybrid"
+short = "buy + our harness"
+label = "Buy the package; calibrate it on our harness and add completeness checks"
+build = 0.5
+integrate = 1.0
+run = 1.0
+licence = 1.5
+months = 8
+change_days = 20
+data_in_house = 0.5
+exit = 3
+coverage = 5
+note = "We set thresholds on our harness within days; new logic, such as a longer look-back, still waits for a release"
+
+[[decision.option]]
+id = "build"
+short = "build"
+label = "Build detectors, harness and case management (product 3)"
+build = 4.0
+integrate = 0.5
+run = 2.0
+licence = 0.0
+months = 18
+change_days = 5
+data_in_house = 1.0
+exit = 5
+coverage = 2
+note = "Product 3 covers six patterns; matching a package's library would take years"
+
+[[decision]]
+id = "reporting"
+product = 4
+title = "Regulatory reporting"
+standard = "every planted defect found within seven days of starting"
+
+[[decision.option]]
+id = "buy"
+short = "buy an engine"
+label = "Buy a reporting engine; rely on its validation and the regulator's gateway"
+build = 0.0
+integrate = 1.0
+run = 1.0
+licence = 1.0
+months = 6
+change_days = 30
+data_in_house = 0.5
+exit = 2
+coverage = 5
+note = "An engine covers many report types; the firm sees only what its validation and the gateway say"
+
+[[decision.option]]
+id = "hybrid"
+short = "buy engine + our controls"
+label = "Buy the engine; add our reconciliation, monitors, timeliness and LEI controls (product 4)"
+build = 1.5
+integrate = 1.0
+run = 1.5
+licence = 1.0
+months = 9
+change_days = 5
+data_in_house = 0.5
+exit = 3
+coverage = 5
+note = "The vendor absorbs format changes such as PS26/15; we own the data mapping and the controls"
+
+[[decision.option]]
+id = "build"
+short = "build"
+label = "Build the engine, the submission link and the controls"
+build = 5.0
+integrate = 0.5
+run = 3.0
+licence = 0.0
+months = 18
+change_days = 5
+data_in_house = 1.0
+exit = 5
+coverage = 2
+note = "Two report types today; every format change, such as PS26/15, is ours to build; submits directly"
+
+[[decision]]
+id = "radar"
+product = 5
+title = "Regulatory change management"
+standard = "every thread found, no duplicate rows, no open item that looks overdue when it is not"
+
+[[decision.option]]
+id = "buy"
+short = "feed + spreadsheet"
+label = "Buy a regulatory content feed; track changes in a spreadsheet"
+build = 0.0
+integrate = 0.2
+run = 1.0
+licence = 0.5
+months = 2
+change_days = 20
+data_in_house = 1.0
+exit = 4
+coverage = 5
+note = "A feed covers the sources; a spreadsheet does not thread, map or test"
+
+[[decision.option]]
+id = "hybrid"
+short = "feed + our radar"
+label = "Buy the feed; triage it in the radar with requirement tests (product 5)"
+build = 1.0
+integrate = 0.3
+run = 0.8
+licence = 0.5
+months = 5
+change_days = 3
+data_in_house = 1.0
+exit = 4
+coverage = 5
+note = "The same feed, triaged against our profile, controls and requirement tests"
+
+[[decision]]
+id = "pa"
+product = 6
+title = "Personal-trading pre-clearance"
+standard = "all four planted front-running and trading-ahead cases refused before the trade"
+
+[[decision.option]]
+id = "buy"
+short = "buy a platform"
+label = "Buy an employee-compliance platform (pre-clearance against the lists only)"
+build = 0.0
+integrate = 0.5
+run = 0.5
+licence = 0.8
+months = 4
+change_days = 30
+data_in_house = 0.5
+exit = 3
+coverage = 5
+note = "Platforms cover attestations, gifts and many brokers; pre-clearance cannot see our orders"
+
+[[decision.option]]
+id = "hybrid"
+short = "platform + our decision service"
+label = "Buy the platform for broker feeds and attestations; build the decision service (product 6)"
+build = 1.0
+integrate = 0.7
+run = 0.8
+licence = 0.8
+months = 7
+change_days = 3
+data_in_house = 0.75
+exit = 3
+coverage = 5
+note = "Employees' trades sit with the platform; the lists and the funds' orders stay in-house"
+
+[[decision.option]]
+id = "build"
+short = "build"
+label = "Build everything, including feed aggregation and attestation workflow"
+build = 3.0
+integrate = 0.5
+run = 1.5
+licence = 0.0
+months = 14
+change_days = 3
+data_in_house = 1.0
+exit = 5
+coverage = 3
+note = "Everything in-house, including broker-feed aggregation and attestation workflow"
+
+# ------------------------------------------------------------------------------------------------------ roadmap
+# Effort in engineer-weeks and the most engineers who can usefully work on an item at once: both assumptions, made
+# for the recommended options (for example, a vendor engine ships the PS26/15 format, so our work is the mapping,
+# scope and controls). Due dates come from the change radar's register for items linked to a radar thread.
+
+[roadmap]
+start = 2026-12-28        # the Monday after the radar's triage date
+target = 2027-12-31       # the whole backlog done before Form SHO reporting starts on 2 January 2028
+team_sizes = [2, 3, 4, 5, 6, 8]
+urgent_slack_weeks = 12   # a dated item jumps the queue when its slack falls to this
+
+[[work]]
+id = "W01"
+title = "Front-running look-back to the previous trading day"
+product = 3
+radar = "S03"
+effort = 3
+cap = 2
+value = 5
+
+[[work]]
+id = "W02"
+title = "Firm-wide ownership limit of 12%"
+product = 1
+radar = "S01"
+effort = 1
+cap = 1
+value = 5
+
+[[work]]
+id = "W03"
+title = "Form SHO monthly short-position report (new control)"
+product = 2
+radar = "R02"
+effort = 20
+cap = 3
+value = 4
+
+[[work]]
+id = "W04"
+title = "UK transaction reporting under PS26/15: data mapping, scope and controls (the engine's vendor ships the format)"
+product = 4
+radar = "R10"
+effort = 16
+cap = 4
+value = 4
+
+[[work]]
+id = "W05"
+title = "Pre-trade engine on the order management system path, desk by desk"
+product = 1
+effort = 26
+cap = 4
+value = 5
+
+[[work]]
+id = "W06"
+title = "Reporting factory controls live: reconciliation, monitors, timeliness, LEI watch"
+product = 4
+effort = 16
+cap = 3
+value = 5
+
+[[work]]
+id = "W07"
+title = "Corporate-actions calendar and vendor reconciliation in production"
+product = 2
+effort = 10
+cap = 2
+value = 4
+
+[[work]]
+id = "W08"
+title = "Personal-trading decision service: declared accounts, broker feeds, shadow month"
+product = 6
+effort = 14
+cap = 3
+value = 4
+
+[[work]]
+id = "W09"
+title = "Surveillance calibrated on the harness; completeness checks live"
+product = 3
+effort = 8
+cap = 2
+value = 4
+
+[[work]]
+id = "W10"
+title = "Radar backfill and a parallel quarter"
+product = 5
+effort = 6
+cap = 2
+value = 3
+
+[[work]]
+id = "W11"
+title = "EMIR and fund reporting reconciled on the factory pattern"
+product = 4
+effort = 12
+cap = 3
+value = 3
+
+[[work]]
+id = "W12"
+title = "Model-backed regulatory extractor measured on the corpus"
+product = 5
+effort = 4
+cap = 1
+value = 2

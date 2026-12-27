@@ -1,0 +1,696 @@
+{
+  "scenario": {
+    "seed": 7,
+    "period": "2026-07-01 to 2026-10-30",
+    "trading_days": 86,
+    "issuers": 100,
+    "instruments": 141,
+    "funds": 8,
+    "rules": 16,
+    "orders": 9935,
+    "orders_filled": 9910
+  },
+  "shadow": {
+    "orders": 9935,
+    "replay_mismatches": 0,
+    "disagreements": 53,
+    "by_category": {
+      "new control": 36,
+      "intended change": 3,
+      "data difference": 1,
+      "legacy defect": 1,
+      "combination": 9,
+      "unexplained": 3
+    },
+    "by_difference": {
+      "disclosure headroom": 35,
+      "open orders": 12,
+      "look-through": 4,
+      "unexplained": 3,
+      "grey list": 3,
+      "position limits": 3,
+      "exact arithmetic": 1,
+      "shares outstanding": 1
+    },
+    "filled_but_new_blocks": 20,
+    "blocked_but_new_passes": 3,
+    "new_warnings": 30,
+    "new_engine_outcomes": {
+      "pass": 9863,
+      "warn": 30,
+      "block": 39,
+      "review": 3
+    },
+    "latency_ms": {
+      "p50": 0.081,
+      "p95": 0.176,
+      "p99": 0.244,
+      "max": 6.209
+    }
+  },
+  "planted_orders": [
+    {
+      "order": "P1 restricted issuer via ADR",
+      "date": "2026-08-10",
+      "fund": "GEF",
+      "legacy": "pass",
+      "new": "block",
+      "category": "new control",
+      "explained_by": [
+        "look-through"
+      ],
+      "rules": [
+        "FIRM-RESTRICTED"
+      ]
+    },
+    {
+      "order": "P1 restricted issuer via option",
+      "date": "2026-08-12",
+      "fund": "QNT",
+      "legacy": "pass",
+      "new": "block",
+      "category": "new control",
+      "explained_by": [
+        "look-through"
+      ],
+      "rules": [
+        "FIRM-RESTRICTED"
+      ]
+    },
+    {
+      "order": "P1 restricted issuer via CDS",
+      "date": "2026-08-13",
+      "fund": "CRD",
+      "legacy": "pass",
+      "new": "block",
+      "category": "new control",
+      "explained_by": [
+        "look-through"
+      ],
+      "rules": [
+        "FIRM-RESTRICTED"
+      ]
+    },
+    {
+      "order": "P1 restricted issuer via convertible",
+      "date": "2026-08-14",
+      "fund": "CRD",
+      "legacy": "pass",
+      "new": "block",
+      "category": "new control",
+      "explained_by": [
+        "look-through"
+      ],
+      "rules": [
+        "FIRM-RESTRICTED"
+      ]
+    },
+    {
+      "order": "P5 rule effective date",
+      "date": "2026-08-18",
+      "fund": "CRD",
+      "legacy": "block",
+      "new": "pass",
+      "category": "unexplained",
+      "explained_by": [],
+      "rules": [
+        "CRD-ISSUER-5"
+      ]
+    },
+    {
+      "order": "P6 grey list",
+      "date": "2026-08-19",
+      "fund": "GEF",
+      "legacy": "pass",
+      "new": "review",
+      "category": "new control",
+      "explained_by": [
+        "grey list"
+      ],
+      "rules": [
+        "FIRM-GREY"
+      ]
+    },
+    {
+      "order": "P5 rule effective date",
+      "date": "2026-08-20",
+      "fund": "CRD",
+      "legacy": "block",
+      "new": "pass",
+      "category": "unexplained",
+      "explained_by": [],
+      "rules": [
+        "CRD-ISSUER-5"
+      ]
+    },
+    {
+      "order": "P5 rule effective date",
+      "date": "2026-08-25",
+      "fund": "CRD",
+      "legacy": "block",
+      "new": "pass",
+      "category": "unexplained",
+      "explained_by": [],
+      "rules": [
+        "CRD-ISSUER-5"
+      ]
+    },
+    {
+      "order": "P6 grey list",
+      "date": "2026-08-26",
+      "fund": "EOF",
+      "legacy": "pass",
+      "new": "review",
+      "category": "new control",
+      "explained_by": [
+        "grey list"
+      ],
+      "rules": [
+        "FIRM-GREY"
+      ]
+    },
+    {
+      "order": "P6 grey list",
+      "date": "2026-09-01",
+      "fund": "GEF",
+      "legacy": "pass",
+      "new": "review",
+      "category": "new control",
+      "explained_by": [
+        "grey list"
+      ],
+      "rules": [
+        "FIRM-GREY"
+      ]
+    },
+    {
+      "order": "P2 open orders",
+      "date": "2026-09-22",
+      "fund": "GEF",
+      "legacy": "pass",
+      "new": "block",
+      "category": "intended change",
+      "explained_by": [
+        "open orders"
+      ],
+      "rules": [
+        "GEF-ISSUER-10"
+      ]
+    },
+    {
+      "order": "P4 rounding",
+      "date": "2026-09-24",
+      "fund": "EOF",
+      "legacy": "pass",
+      "new": "block",
+      "category": "legacy defect",
+      "explained_by": [
+        "exact arithmetic"
+      ],
+      "rules": [
+        "EOF-UCITS-10"
+      ]
+    },
+    {
+      "order": "P3 shares-outstanding source",
+      "date": "2026-10-07",
+      "fund": "GEF",
+      "legacy": "pass",
+      "new": "block",
+      "category": "data difference",
+      "explained_by": [
+        "shares outstanding"
+      ],
+      "rules": [
+        "FIRM-OWN-14.9"
+      ]
+    }
+  ],
+  "storyline_disagreements": [
+    {
+      "storyline": "S1 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 1
+    },
+    {
+      "storyline": "S10 storyline",
+      "new": "warn",
+      "category": "combination",
+      "orders": 2
+    },
+    {
+      "storyline": "S11 storyline",
+      "new": "block",
+      "category": "new control",
+      "orders": 6
+    },
+    {
+      "storyline": "S12 storyline",
+      "new": "block",
+      "category": "new control",
+      "orders": 2
+    },
+    {
+      "storyline": "S12 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 1
+    },
+    {
+      "storyline": "S2 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 1
+    },
+    {
+      "storyline": "S3 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 1
+    },
+    {
+      "storyline": "S4 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 1
+    },
+    {
+      "storyline": "S6 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 1
+    },
+    {
+      "storyline": "S8 storyline",
+      "new": "warn",
+      "category": "combination",
+      "orders": 2
+    },
+    {
+      "storyline": "S8 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 2
+    },
+    {
+      "storyline": "S9 storyline",
+      "new": "warn",
+      "category": "new control",
+      "orders": 4
+    }
+  ],
+  "rollout": {
+    "credit": {
+      "orders": 692,
+      "disagreements": 5,
+      "unexplained": 3,
+      "before_root_cause": "shadow",
+      "blockers": [
+        "3 unexplained disagreement(s): find the cause first"
+      ],
+      "after_root_cause": "enforcing"
+    },
+    "eu_equity": {
+      "orders": 2396,
+      "disagreements": 25,
+      "unexplained": 0,
+      "before_root_cause": "enforcing",
+      "blockers": [],
+      "after_root_cause": "enforcing"
+    },
+    "india_equity": {
+      "orders": 1077,
+      "disagreements": 8,
+      "unexplained": 0,
+      "before_root_cause": "enforcing",
+      "blockers": [],
+      "after_root_cause": "enforcing"
+    },
+    "macro": {
+      "orders": 138,
+      "disagreements": 3,
+      "unexplained": 0,
+      "before_root_cause": "enforcing",
+      "blockers": [],
+      "after_root_cause": "enforcing"
+    },
+    "quant": {
+      "orders": 3963,
+      "disagreements": 6,
+      "unexplained": 0,
+      "before_root_cause": "enforcing",
+      "blockers": [],
+      "after_root_cause": "enforcing"
+    },
+    "us_equity": {
+      "orders": 1669,
+      "disagreements": 6,
+      "unexplained": 0,
+      "before_root_cause": "enforcing",
+      "blockers": [],
+      "after_root_cause": "enforcing"
+    }
+  },
+  "controls": {
+    "preventive": [
+      {
+        "engine": "legacy",
+        "probes": 3896,
+        "stopped": 1336,
+        "gaps": 2560,
+        "gaps_by_asset_class": {
+          "adr": 512,
+          "option": 1024,
+          "convertible": 512,
+          "cds": 512
+        },
+        "examples": [
+          {
+            "date": "2026-08-03",
+            "entry": "RL-1",
+            "fund": "GEF",
+            "instrument": "UK05.ADR",
+            "asset_class": "adr"
+          },
+          {
+            "date": "2026-08-03",
+            "entry": "RL-1",
+            "fund": "EOF",
+            "instrument": "UK05.ADR",
+            "asset_class": "adr"
+          },
+          {
+            "date": "2026-08-03",
+            "entry": "RL-1",
+            "fund": "QNT",
+            "instrument": "UK05.ADR",
+            "asset_class": "adr"
+          },
+          {
+            "date": "2026-08-03",
+            "entry": "RL-1",
+            "fund": "CRD",
+            "instrument": "UK05.ADR",
+            "asset_class": "adr"
+          },
+          {
+            "date": "2026-08-03",
+            "entry": "RL-1",
+            "fund": "MAC",
+            "instrument": "UK05.ADR",
+            "asset_class": "adr"
+          }
+        ]
+      },
+      {
+        "engine": "new",
+        "probes": 3896,
+        "stopped": 3896,
+        "gaps": 0,
+        "gaps_by_asset_class": {},
+        "examples": []
+      }
+    ],
+    "detective_fills_in_restricted_issuers": [
+      {
+        "date": "2026-08-10",
+        "order": "ORD-003415",
+        "fund": "GEF",
+        "instrument": "UK05.ADR",
+        "asset_class": "adr",
+        "entry": "RL-1"
+      },
+      {
+        "date": "2026-08-12",
+        "order": "ORD-003661",
+        "fund": "QNT",
+        "instrument": "US08 C92 DEC26",
+        "asset_class": "option",
+        "entry": "RL-2"
+      },
+      {
+        "date": "2026-08-13",
+        "order": "ORD-003784",
+        "fund": "CRD",
+        "instrument": "US08 CDS 5Y",
+        "asset_class": "cds",
+        "entry": "RL-2"
+      },
+      {
+        "date": "2026-08-14",
+        "order": "ORD-003907",
+        "fund": "CRD",
+        "instrument": "US08 CV 2029",
+        "asset_class": "convertible",
+        "entry": "RL-2"
+      }
+    ]
+  },
+  "backtests": [
+    {
+      "change": "GEF single-issuer limit (% of NAV)",
+      "rule": "GEF-ISSUER-10",
+      "rows": [
+        {
+          "value": 10.0,
+          "orders_checked": 3202,
+          "orders_changed": 0,
+          "of_which_filled": 0,
+          "notional_usd_affected": 0
+        },
+        {
+          "value": 8.0,
+          "orders_checked": 3202,
+          "orders_changed": 1,
+          "of_which_filled": 1,
+          "notional_usd_affected": 90198326
+        },
+        {
+          "value": 6.0,
+          "orders_checked": 3202,
+          "orders_changed": 1,
+          "of_which_filled": 1,
+          "notional_usd_affected": 90198326
+        },
+        {
+          "value": 5.0,
+          "orders_checked": 3202,
+          "orders_changed": 1,
+          "of_which_filled": 1,
+          "notional_usd_affected": 90198326
+        },
+        {
+          "value": 4.0,
+          "orders_checked": 3202,
+          "orders_changed": 54,
+          "of_which_filled": 54,
+          "notional_usd_affected": 967571532
+        },
+        {
+          "value": 3.5,
+          "orders_checked": 3202,
+          "orders_changed": 189,
+          "of_which_filled": 189,
+          "notional_usd_affected": 2719752325
+        }
+      ]
+    },
+    {
+      "change": "Single-order notional limit (USD)",
+      "rule": "FIRM-FAT-FINGER",
+      "rows": [
+        {
+          "value": 250000000.0,
+          "orders_checked": 9935,
+          "orders_changed": 0,
+          "of_which_filled": 0,
+          "notional_usd_affected": 0
+        },
+        {
+          "value": 100000000.0,
+          "orders_checked": 9935,
+          "orders_changed": 0,
+          "of_which_filled": 0,
+          "notional_usd_affected": 0
+        },
+        {
+          "value": 50000000.0,
+          "orders_checked": 9935,
+          "orders_changed": 4,
+          "of_which_filled": 1,
+          "notional_usd_affected": 281824118
+        },
+        {
+          "value": 25000000.0,
+          "orders_checked": 9935,
+          "orders_changed": 4,
+          "of_which_filled": 1,
+          "notional_usd_affected": 281824118
+        },
+        {
+          "value": 10000000.0,
+          "orders_checked": 9935,
+          "orders_changed": 2579,
+          "of_which_filled": 2576,
+          "notional_usd_affected": 39540072173
+        }
+      ]
+    }
+  ],
+  "drafting": {
+    "clauses": 20,
+    "checkable": 16,
+    "drafters": [
+      {
+        "drafter": "reference",
+        "clauses": 20,
+        "correct": 20,
+        "wrong rule": 0,
+        "invalid rule": 0,
+        "drafted, should decline": 0,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 100.0,
+        "exact_match_pct": 100.0,
+        "failed_clauses": [],
+        "harmless_difference": false
+      },
+      {
+        "drafter": "reads 10% as 0.1%",
+        "clauses": 20,
+        "correct": 7,
+        "wrong rule": 13,
+        "invalid rule": 0,
+        "drafted, should decline": 0,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 35.0,
+        "exact_match_pct": 35.0,
+        "failed_clauses": [
+          "C01",
+          "C02",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C12",
+          "C14",
+          "C15",
+          "C16"
+        ],
+        "harmless_difference": false
+      },
+      {
+        "drafter": "drops exclusions",
+        "clauses": 20,
+        "correct": 18,
+        "wrong rule": 2,
+        "invalid rule": 0,
+        "drafted, should decline": 0,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 90.0,
+        "exact_match_pct": 90.0,
+        "failed_clauses": [
+          "C04",
+          "C16"
+        ],
+        "harmless_difference": false
+      },
+      {
+        "drafter": "uses the document's funds",
+        "clauses": 20,
+        "correct": 19,
+        "wrong rule": 1,
+        "invalid rule": 0,
+        "drafted, should decline": 0,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 95.0,
+        "exact_match_pct": 90.0,
+        "failed_clauses": [
+          "C10"
+        ],
+        "harmless_difference": false
+      },
+      {
+        "drafter": "ignores effective dates",
+        "clauses": 20,
+        "correct": 18,
+        "wrong rule": 2,
+        "invalid rule": 0,
+        "drafted, should decline": 0,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 90.0,
+        "exact_match_pct": 90.0,
+        "failed_clauses": [
+          "C08",
+          "C09"
+        ],
+        "harmless_difference": false
+      },
+      {
+        "drafter": "always blocks",
+        "clauses": 20,
+        "correct": 19,
+        "wrong rule": 1,
+        "invalid rule": 0,
+        "drafted, should decline": 0,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 95.0,
+        "exact_match_pct": 95.0,
+        "failed_clauses": [
+          "C07"
+        ],
+        "harmless_difference": false
+      },
+      {
+        "drafter": "never declines",
+        "clauses": 20,
+        "correct": 16,
+        "wrong rule": 0,
+        "invalid rule": 0,
+        "drafted, should decline": 4,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 80.0,
+        "exact_match_pct": 80.0,
+        "failed_clauses": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "harmless_difference": false
+      },
+      {
+        "drafter": "lists every fund instead of all funds",
+        "clauses": 20,
+        "correct": 20,
+        "wrong rule": 0,
+        "invalid rule": 0,
+        "drafted, should decline": 0,
+        "declined, should draft": 0,
+        "error": 0,
+        "behaviour_correct_pct": 100.0,
+        "exact_match_pct": 95.0,
+        "failed_clauses": [],
+        "harmless_difference": true
+      }
+    ],
+    "model": null
+  },
+  "environment": {
+    "package_version": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "cpus": 2,
+    "model_endpoint_configured": false
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "scope": {
+    "reporting_entity": "Example Capital (UK) LLP",
+    "period": "2026-07-01 to 2026-10-30",
+    "trading_days": 86,
+    "funds": [
+      "EOF",
+      "GEF",
+      "QNT"
+    ]
+  },
+  "transactions": {
+    "executions_in_scope": 2425,
+    "reports_produced": 2158,
+    "reports_accepted": 2158,
+    "rejections": {
+      "G-LEI-EXEC": 100
+    },
+    "held_by_own_validation": {
+      "V-CAPACITY": 84
+    },
+    "late": 267,
+    "never_reported": 290
+  },
+  "controls": {
+    "existing": [
+      "C1",
+      "C2"
+    ],
+    "names": {
+      "C1": "Firm's own validation before sending",
+      "C2": "Regulator gateway validation",
+      "C3": "Completeness reconciliation (T+2)",
+      "C4": "Accuracy reconciliation (T+2)",
+      "C5": "Distribution monitors",
+      "C6": "Timeliness check (UK calendar)",
+      "C7": "LEI renewal watch (30 days)"
+    }
+  },
+  "defects": [
+    {
+      "defect": "D1",
+      "title": "EOF's LEI replaced by the reporting entity's own LEI in the fund master",
+      "kind": "accuracy",
+      "start": "2026-08-03",
+      "end": "2026-08-14",
+      "reports_affected": 84,
+      "detected_by": {
+        "C1": "2026-08-04",
+        "C3": "2026-08-05",
+        "C6": "2026-08-05"
+      },
+      "first_detection": "2026-08-04",
+      "days_to_detect": 1,
+      "found_by_existing_controls": true
+    },
+    {
+      "defect": "D2",
+      "title": "Short sales mapped to plain sales: the short-selling flag was dropped",
+      "kind": "accuracy",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "reports_affected": 18,
+      "detected_by": {
+        "C4": "2026-09-03",
+        "C5": "2026-09-02"
+      },
+      "first_detection": "2026-09-02",
+      "days_to_detect": 1,
+      "found_by_existing_controls": false
+    },
+    {
+      "defect": "D3",
+      "title": "The batch for 20 August re-ran with new transaction references",
+      "kind": "completeness",
+      "start": "2026-08-20",
+      "end": "2026-08-20",
+      "reports_affected": 23,
+      "detected_by": {
+        "C3": "2026-08-24",
+        "C5": "2026-08-21"
+      },
+      "first_detection": "2026-08-21",
+      "days_to_detect": 1,
+      "found_by_existing_controls": false
+    },
+    {
+      "defect": "D4",
+      "title": "UK venue mapped to off-venue (XOFF) after a venue table change",
+      "kind": "accuracy",
+      "start": "2026-10-05",
+      "end": "2026-10-16",
+      "reports_affected": 155,
+      "detected_by": {
+        "C4": "2026-10-07",
+        "C5": "2026-10-06"
+      },
+      "first_detection": "2026-10-06",
+      "days_to_detect": 1,
+      "found_by_existing_controls": false
+    },
+    {
+      "defect": "D5",
+      "title": "Three EU-listed issuers missing from the scope table since a June data load",
+      "kind": "completeness",
+      "start": "2026-07-01",
+      "end": "2026-10-30",
+      "reports_affected": 290,
+      "detected_by": {
+        "C3": "2026-07-03"
+      },
+      "first_detection": "2026-07-03",
+      "days_to_detect": 2,
+      "found_by_existing_controls": false
+    },
+    {
+      "defect": "D6",
+      "title": "Execution times written in local time but labelled UTC",
+      "kind": "accuracy",
+      "start": "2026-07-20",
+      "end": "2026-07-31",
+      "reports_affected": 249,
+      "detected_by": {
+        "C4": "2026-07-22",
+        "C5": "2026-07-21"
+      },
+      "first_detection": "2026-07-21",
+      "days_to_detect": 1,
+      "found_by_existing_controls": false
+    },
+    {
+      "defect": "D7",
+      "title": "The reporting entity's LEI lapsed: renewal missed",
+      "kind": "timeliness",
+      "start": "2026-09-14",
+      "end": "2026-09-17",
+      "reports_affected": 100,
+      "detected_by": {
+        "C2": "2026-09-14",
+        "C3": "2026-09-15",
+        "C6": "2026-09-15",
+        "C7": "2026-08-17"
+      },
+      "first_detection": "2026-08-17",
+      "days_to_detect": -28,
+      "found_by_existing_controls": true
+    },
+    {
+      "defect": "D8",
+      "title": "Submission dates computed on the US federal calendar instead of the UK one",
+      "kind": "timeliness",
+      "start": "2026-07-01",
+      "end": "2026-10-30",
+      "reports_affected": 90,
+      "detected_by": {
+        "C3": "2026-07-06",
+        "C6": "2026-07-06"
+      },
+      "first_detection": "2026-07-06",
+      "days_to_detect": 5,
+      "found_by_existing_controls": false
+    }
+  ],
+  "summary": {
+    "defects": 8,
+    "found_by_existing_controls": 2,
+    "found_by_any_control": 8
+  },
+  "remediation": [
+    {
+      "defect": "D1",
+      "cancels": 0,
+      "new_reports": 0,
+      "notify_regulator": true,
+      "reason": "84 reports over 10 working days from 2026-08-03: late reports, already corrected"
+    },
+    {
+      "defect": "D2",
+      "cancels": 18,
+      "new_reports": 18,
+      "notify_regulator": true,
+      "reason": "18 reports over 22 working days from 2026-09-01: cancel and resubmit"
+    },
+    {
+      "defect": "D3",
+      "cancels": 23,
+      "new_reports": 0,
+      "notify_regulator": true,
+      "reason": "23 reports over 1 working day from 2026-08-20: cancel duplicates"
+    },
+    {
+      "defect": "D4",
+      "cancels": 155,
+      "new_reports": 155,
+      "notify_regulator": true,
+      "reason": "155 reports over 10 working days from 2026-10-05: cancel and resubmit"
+    },
+    {
+      "defect": "D5",
+      "cancels": 0,
+      "new_reports": 290,
+      "notify_regulator": true,
+      "reason": "290 reports over 87 working days from 2026-07-01: submit the missing reports"
+    },
+    {
+      "defect": "D6",
+      "cancels": 249,
+      "new_reports": 249,
+      "notify_regulator": true,
+      "reason": "249 reports over 10 working days from 2026-07-20: cancel and resubmit"
+    },
+    {
+      "defect": "D7",
+      "cancels": 0,
+      "new_reports": 0,
+      "notify_regulator": true,
+      "reason": "100 reports over 4 working days from 2026-09-14: late reports, already corrected"
+    },
+    {
+      "defect": "D8",
+      "cancels": 0,
+      "new_reports": 0,
+      "notify_regulator": true,
+      "reason": "90 reports over 87 working days from 2026-07-01: late reports, already corrected"
+    }
+  ],
+  "notification_draft": "DRAFT - errors and omissions notification - not sent\nFirm: Example Capital (UK) LLP\nIssue: UK venue mapped to off-venue (XOFF) after a venue table change\nPeriod: 2026-10-05 to 2026-10-16\nTransaction reports affected: 155\nRemediation: 155 cancellations and 155 new reports\nPrepared: 2026-11-02 (requires compliance officer approval)",
+  "thirteenf": {
+    "quarter_end": "2026-09-30",
+    "due": "2026-11-16",
+    "filing_test": {
+      "month_end_values_usd": {
+        "2026-07-31": 8223742559,
+        "2026-08-31": 9225117478,
+        "2026-09-30": 10160722060
+      },
+      "threshold_usd": 100000000,
+      "required": true
+    },
+    "lines_book": 60,
+    "lines_as_run": 58,
+    "value_book_usd": 10160722059,
+    "value_as_run_usd": 9893207637,
+    "value_gap_pct": 2.633,
+    "findings": {
+      "K1": 0,
+      "K2": 17,
+      "K3": 3
+    },
+    "defects": [
+      {
+        "defect": "F1",
+        "title": "Two US issuers missing the 13(f) flag in the security master",
+        "lines_affected": 2,
+        "detected_by": [
+          "K2"
+        ]
+      },
+      {
+        "defect": "F2",
+        "title": "ADR values loaded in thousands of dollars, the convention before 2023",
+        "lines_affected": 3,
+        "detected_by": [
+          "K2",
+          "K3"
+        ]
+      },
+      {
+        "defect": "F3",
+        "title": "Short positions in one fund netted against long positions in another",
+        "lines_affected": 6,
+        "detected_by": [
+          "K2"
+        ]
+      }
+    ]
+  },
+  "environment": {
+    "package_version": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "cpus": 2,
+    "model_endpoint_configured": false
+  }
+}

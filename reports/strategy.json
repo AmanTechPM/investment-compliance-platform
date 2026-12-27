@@ -1,0 +1,759 @@
+{
+  "inputs": {
+    "years": 5,
+    "weights": {
+      "effectiveness": 0.3,
+      "cost": 0.2,
+      "coverage": 0.15,
+      "agility": 0.1,
+      "time": 0.1,
+      "confidentiality": 0.1,
+      "exit": 0.05
+    },
+    "cost_unit": "one engineer-year, fully loaded",
+    "assumptions": "src/icp/data/strategy.toml"
+  },
+  "decisions": [
+    {
+      "decision": "pretrade",
+      "product": 1,
+      "title": "Pre-trade compliance engine",
+      "standard": "every restricted-list probe stopped, in every instrument of the issuer",
+      "options": [
+        {
+          "id": "keep",
+          "short": "keep the legacy engine",
+          "label": "Keep the legacy engine",
+          "note": "Equities only, no look-through, no grey list; change requests go to the legacy vendor",
+          "effectiveness": 0.343,
+          "meets_standard": false,
+          "evidence": "stopped 1,336 of 3,896 probes; open: adr, cds, convertible, option; 4 fills in restricted issuers last quarter",
+          "cost_5y": 9.5,
+          "months": 0,
+          "change_days": 30,
+          "coverage": 2,
+          "scores": {
+            "effectiveness": 0.343,
+            "cost": 0.895,
+            "coverage": 0.4,
+            "agility": 0.067,
+            "time": 1.0,
+            "confidentiality": 1.0,
+            "exit": 0.6
+          },
+          "total": 0.579
+        },
+        {
+          "id": "buy",
+          "short": "buy a module",
+          "label": "Buy a compliance module for the order management system (candidate looks through ADRs and listed options only)",
+          "note": "Broad library of standard checks; mappings for new instrument types arrive in vendor releases; hosted by the vendor",
+          "effectiveness": 0.737,
+          "meets_standard": false,
+          "evidence": "stopped 2,872 of 3,896 probes; open: cds, convertible",
+          "cost_5y": 10.0,
+          "months": 9,
+          "change_days": 60,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 0.737,
+            "cost": 0.85,
+            "coverage": 1.0,
+            "agility": 0.033,
+            "time": 0.1,
+            "confidentiality": 0.5,
+            "exit": 0.4
+          },
+          "total": 0.624
+        },
+        {
+          "id": "build",
+          "short": "build",
+          "label": "Build: the new engine (product 1)",
+          "note": "Product 1: the firm's rules as data, look-through across every asset class it trades",
+          "effectiveness": 1.0,
+          "meets_standard": true,
+          "evidence": "stopped 3,896 of 3,896 probes; open: none",
+          "cost_5y": 8.5,
+          "months": 12,
+          "change_days": 2,
+          "coverage": 4,
+          "scores": {
+            "effectiveness": 1.0,
+            "cost": 1.0,
+            "coverage": 0.8,
+            "agility": 1.0,
+            "time": 0.077,
+            "confidentiality": 1.0,
+            "exit": 1.0
+          },
+          "total": 0.878
+        }
+      ],
+      "recommended": "build",
+      "runner_up": null,
+      "wins_share": {
+        "build": 1.0
+      },
+      "break_even_cost_factor": null
+    },
+    {
+      "decision": "disclosure",
+      "product": 2,
+      "title": "Shares-outstanding data for the disclosure monitor",
+      "standard": "no missed or false obligation in the quarter",
+      "options": [
+        {
+          "id": "buy",
+          "short": "one vendor",
+          "label": "One vendor's data as delivered (vendor B)",
+          "note": "The monitor's regimes either way; the choice is about the data",
+          "effectiveness": 0.818,
+          "meets_standard": false,
+          "evidence": "1 missed, 5 false, 0 for review of 33 obligations",
+          "cost_5y": 5.8,
+          "months": 3,
+          "change_days": 30,
+          "coverage": 4,
+          "scores": {
+            "effectiveness": 0.818,
+            "cost": 1.0,
+            "coverage": 0.8,
+            "agility": 0.167,
+            "time": 1.0,
+            "confidentiality": 1.0,
+            "exit": 0.8
+          },
+          "total": 0.822
+        },
+        {
+          "id": "calendar",
+          "short": "one vendor + our calendar",
+          "label": "One vendor (B) plus our corporate-actions calendar",
+          "note": "Our corporate-actions calendar corrects the vendor until it catches up",
+          "effectiveness": 0.909,
+          "meets_standard": true,
+          "evidence": "0 missed, 0 false, 0 for review of 33 obligations; if the calendar misses an event: 1 missed, 5 false, 0 for review",
+          "cost_5y": 7.6,
+          "months": 5,
+          "change_days": 5,
+          "coverage": 4,
+          "scores": {
+            "effectiveness": 0.909,
+            "cost": 0.763,
+            "coverage": 0.8,
+            "agility": 1.0,
+            "time": 0.667,
+            "confidentiality": 1.0,
+            "exit": 0.8
+          },
+          "total": 0.852
+        },
+        {
+          "id": "dual",
+          "short": "two vendors + our calendar",
+          "label": "Two vendors reconciled, our corporate-actions calendar and a review queue",
+          "note": "A second licence buys a cross-check when the calendar misses an event",
+          "effectiveness": 0.97,
+          "meets_standard": true,
+          "evidence": "0 missed, 0 false, 1 for review of 33 obligations; if the calendar misses an event: 1 missed, 1 false, 5 for review",
+          "cost_5y": 11.0,
+          "months": 6,
+          "change_days": 5,
+          "coverage": 4,
+          "scores": {
+            "effectiveness": 0.97,
+            "cost": 0.527,
+            "coverage": 0.8,
+            "agility": 1.0,
+            "time": 0.571,
+            "confidentiality": 1.0,
+            "exit": 1.0
+          },
+          "total": 0.824
+        }
+      ],
+      "recommended": "calendar",
+      "runner_up": "dual",
+      "wins_share": {
+        "calendar": 0.875,
+        "dual": 0.124
+      },
+      "break_even_cost_factor": 1.22
+    },
+    {
+      "decision": "surveillance",
+      "product": 3,
+      "title": "Trade surveillance",
+      "standard": "every clear planted case caught within the team's 40 alerts a month, and every data outage flagged",
+      "options": [
+        {
+          "id": "buy",
+          "short": "buy, defaults",
+          "label": "Buy a surveillance package and run it at its default thresholds",
+          "note": "A package's scenario library is broader than six detectors; new logic waits for a vendor release; hosted",
+          "effectiveness": 0.231,
+          "meets_standard": false,
+          "evidence": "73 alerts a month for a team that can review 40; 16 of 19 planted cases; 0 of 3 data outages flagged",
+          "cost_5y": 11.0,
+          "months": 6,
+          "change_days": 60,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 0.231,
+            "cost": 1.0,
+            "coverage": 1.0,
+            "agility": 0.083,
+            "time": 1.0,
+            "confidentiality": 0.5,
+            "exit": 0.4
+          },
+          "total": 0.598
+        },
+        {
+          "id": "hybrid",
+          "short": "buy + our harness",
+          "label": "Buy the package; calibrate it on our harness and add completeness checks",
+          "note": "We set thresholds on our harness within days; new logic, such as a longer look-back, still waits for a release",
+          "effectiveness": 0.947,
+          "meets_standard": true,
+          "evidence": "36 alerts a month for a team that can review 40; 17 of 19 planted cases; 3 of 3 data outages flagged",
+          "cost_5y": 14.0,
+          "months": 8,
+          "change_days": 20,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 0.947,
+            "cost": 0.786,
+            "coverage": 1.0,
+            "agility": 0.25,
+            "time": 0.778,
+            "confidentiality": 0.5,
+            "exit": 0.6
+          },
+          "total": 0.774
+        },
+        {
+          "id": "build",
+          "short": "build",
+          "label": "Build detectors, harness and case management (product 3)",
+          "note": "Product 3 covers six patterns; matching a package's library would take years",
+          "effectiveness": 0.947,
+          "meets_standard": true,
+          "evidence": "36 alerts a month for a team that can review 40; 17 of 19 planted cases; 3 of 3 data outages flagged",
+          "cost_5y": 14.5,
+          "months": 18,
+          "change_days": 5,
+          "coverage": 2,
+          "scores": {
+            "effectiveness": 0.947,
+            "cost": 0.759,
+            "coverage": 0.4,
+            "agility": 1.0,
+            "time": 0.368,
+            "confidentiality": 1.0,
+            "exit": 1.0
+          },
+          "total": 0.783
+        }
+      ],
+      "recommended": "build",
+      "runner_up": "hybrid",
+      "wins_share": {
+        "hybrid": 0.459,
+        "build": 0.541
+      },
+      "break_even_cost_factor": 1.06
+    },
+    {
+      "decision": "reporting",
+      "product": 4,
+      "title": "Regulatory reporting",
+      "standard": "every planted defect found within seven days of starting",
+      "options": [
+        {
+          "id": "buy",
+          "short": "buy an engine",
+          "label": "Buy a reporting engine; rely on its validation and the regulator's gateway",
+          "note": "An engine covers many report types; the firm sees only what its validation and the gateway say",
+          "effectiveness": 0.25,
+          "meets_standard": false,
+          "evidence": "the engine's validation and the gateway found 2 of 8 planted defects, 2 within 2 days",
+          "cost_5y": 11.0,
+          "months": 6,
+          "change_days": 30,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 0.25,
+            "cost": 1.0,
+            "coverage": 1.0,
+            "agility": 0.167,
+            "time": 1.0,
+            "confidentiality": 0.5,
+            "exit": 0.4
+          },
+          "total": 0.612
+        },
+        {
+          "id": "hybrid",
+          "short": "buy engine + our controls",
+          "label": "Buy the engine; add our reconciliation, monitors, timeliness and LEI controls (product 4)",
+          "note": "The vendor absorbs format changes such as PS26/15; we own the data mapping and the controls",
+          "effectiveness": 0.938,
+          "meets_standard": true,
+          "evidence": "the seven controls found 8 of 8 planted defects, 7 within 2 days",
+          "cost_5y": 15.0,
+          "months": 9,
+          "change_days": 5,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 0.938,
+            "cost": 0.733,
+            "coverage": 1.0,
+            "agility": 1.0,
+            "time": 0.7,
+            "confidentiality": 0.5,
+            "exit": 0.6
+          },
+          "total": 0.828
+        },
+        {
+          "id": "build",
+          "short": "build",
+          "label": "Build the engine, the submission link and the controls",
+          "note": "Two report types today; every format change, such as PS26/15, is ours to build; submits directly",
+          "effectiveness": 0.938,
+          "meets_standard": true,
+          "evidence": "the seven controls found 8 of 8 planted defects, 7 within 2 days",
+          "cost_5y": 20.5,
+          "months": 18,
+          "change_days": 5,
+          "coverage": 2,
+          "scores": {
+            "effectiveness": 0.938,
+            "cost": 0.537,
+            "coverage": 0.4,
+            "agility": 1.0,
+            "time": 0.368,
+            "confidentiality": 1.0,
+            "exit": 1.0
+          },
+          "total": 0.736
+        }
+      ],
+      "recommended": "hybrid",
+      "runner_up": "build",
+      "wins_share": {
+        "hybrid": 0.921,
+        "build": 0.079
+      },
+      "break_even_cost_factor": 2.7
+    },
+    {
+      "decision": "radar",
+      "product": 5,
+      "title": "Regulatory change management",
+      "standard": "every thread found, no duplicate rows, no open item that looks overdue when it is not",
+      "options": [
+        {
+          "id": "buy",
+          "short": "feed + spreadsheet",
+          "label": "Buy a regulatory content feed; track changes in a spreadsheet",
+          "note": "A feed covers the sources; a spreadsheet does not thread, map or test",
+          "effectiveness": 0.567,
+          "meets_standard": false,
+          "evidence": "threads recall 0.00; 4 duplicate rows; 2 open items that look overdue",
+          "cost_5y": 7.7,
+          "months": 2,
+          "change_days": 20,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 0.567,
+            "cost": 1.0,
+            "coverage": 1.0,
+            "agility": 0.15,
+            "time": 1.0,
+            "confidentiality": 1.0,
+            "exit": 0.8
+          },
+          "total": 0.775
+        },
+        {
+          "id": "hybrid",
+          "short": "feed + our radar",
+          "label": "Buy the feed; triage it in the radar with requirement tests (product 5)",
+          "note": "The same feed, triaged against our profile, controls and requirement tests",
+          "effectiveness": 1.0,
+          "meets_standard": true,
+          "evidence": "threads recall 1.00; 0 duplicate rows; 0 open items that look overdue",
+          "cost_5y": 7.8,
+          "months": 5,
+          "change_days": 3,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 1.0,
+            "cost": 0.987,
+            "coverage": 1.0,
+            "agility": 1.0,
+            "time": 0.5,
+            "confidentiality": 1.0,
+            "exit": 0.8
+          },
+          "total": 0.937
+        }
+      ],
+      "recommended": "hybrid",
+      "runner_up": null,
+      "wins_share": {
+        "hybrid": 1.0
+      },
+      "break_even_cost_factor": null
+    },
+    {
+      "decision": "pa",
+      "product": 6,
+      "title": "Personal-trading pre-clearance",
+      "standard": "all four planted front-running and trading-ahead cases refused before the trade",
+      "options": [
+        {
+          "id": "buy",
+          "short": "buy a platform",
+          "label": "Buy an employee-compliance platform (pre-clearance against the lists only)",
+          "note": "Platforms cover attestations, gifts and many brokers; pre-clearance cannot see our orders",
+          "effectiveness": 0.25,
+          "meets_standard": false,
+          "evidence": "prevents 1 of 4 (TA-2); approves 86.9% of requests",
+          "cost_5y": 7.0,
+          "months": 4,
+          "change_days": 30,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 0.25,
+            "cost": 1.0,
+            "coverage": 1.0,
+            "agility": 0.1,
+            "time": 1.0,
+            "confidentiality": 0.5,
+            "exit": 0.6
+          },
+          "total": 0.615
+        },
+        {
+          "id": "hybrid",
+          "short": "platform + our decision service",
+          "label": "Buy the platform for broker feeds and attestations; build the decision service (product 6)",
+          "note": "Employees' trades sit with the platform; the lists and the funds' orders stay in-house",
+          "effectiveness": 1.0,
+          "meets_standard": true,
+          "evidence": "prevents 4 of 4 (FR-1, FR-2, FR-3, TA-2); approves 43.8% of requests",
+          "cost_5y": 9.7,
+          "months": 7,
+          "change_days": 3,
+          "coverage": 5,
+          "scores": {
+            "effectiveness": 1.0,
+            "cost": 0.722,
+            "coverage": 1.0,
+            "agility": 1.0,
+            "time": 0.625,
+            "confidentiality": 0.75,
+            "exit": 0.6
+          },
+          "total": 0.862
+        },
+        {
+          "id": "build",
+          "short": "build",
+          "label": "Build everything, including feed aggregation and attestation workflow",
+          "note": "Everything in-house, including broker-feed aggregation and attestation workflow",
+          "effectiveness": 1.0,
+          "meets_standard": true,
+          "evidence": "prevents 4 of 4 (FR-1, FR-2, FR-3, TA-2); approves 43.8% of requests",
+          "cost_5y": 11.0,
+          "months": 14,
+          "change_days": 3,
+          "coverage": 3,
+          "scores": {
+            "effectiveness": 1.0,
+            "cost": 0.636,
+            "coverage": 0.6,
+            "agility": 1.0,
+            "time": 0.333,
+            "confidentiality": 1.0,
+            "exit": 1.0
+          },
+          "total": 0.801
+        }
+      ],
+      "recommended": "hybrid",
+      "runner_up": "build",
+      "wins_share": {
+        "hybrid": 0.917,
+        "build": 0.083
+      },
+      "break_even_cost_factor": 1.73
+    }
+  ],
+  "portfolio": [
+    {
+      "portfolio": "Cheapest option in each area",
+      "choices": [
+        "1. build",
+        "2. one vendor",
+        "3. buy, defaults",
+        "4. buy an engine",
+        "5. feed + spreadsheet",
+        "6. buy a platform"
+      ],
+      "cost_5y": 51.0,
+      "standards_met": 1,
+      "decisions": 6
+    },
+    {
+      "portfolio": "Recommended",
+      "choices": [
+        "1. build",
+        "2. one vendor + our calendar",
+        "3. build",
+        "4. buy engine + our controls",
+        "5. feed + our radar",
+        "6. platform + our decision service"
+      ],
+      "cost_5y": 63.1,
+      "standards_met": 6,
+      "decisions": 6
+    },
+    {
+      "portfolio": "Build wherever a build option exists",
+      "choices": [
+        "1. build",
+        "2. one vendor + our calendar",
+        "3. build",
+        "4. build",
+        "5. feed + our radar",
+        "6. build"
+      ],
+      "cost_5y": 69.9,
+      "standards_met": 6,
+      "decisions": 6
+    }
+  ],
+  "roadmap": {
+    "start": "2026-12-28",
+    "target": "2027-12-31",
+    "too_late_for_any_team": [
+      {
+        "id": "W01",
+        "title": "Front-running look-back to the previous trading day",
+        "due": "2027-01-04",
+        "earliest_finish": "2027-01-08"
+      }
+    ],
+    "scenarios": [
+      {
+        "engineers": 2,
+        "dated_items_on_time": 3,
+        "dated_items": 4,
+        "late": [],
+        "backlog_done": "2028-04-28",
+        "done_by_target": false
+      },
+      {
+        "engineers": 3,
+        "dated_items_on_time": 3,
+        "dated_items": 4,
+        "late": [],
+        "backlog_done": "2027-11-26",
+        "done_by_target": true
+      },
+      {
+        "engineers": 4,
+        "dated_items_on_time": 3,
+        "dated_items": 4,
+        "late": [],
+        "backlog_done": "2027-08-20",
+        "done_by_target": true
+      },
+      {
+        "engineers": 5,
+        "dated_items_on_time": 3,
+        "dated_items": 4,
+        "late": [],
+        "backlog_done": "2027-07-16",
+        "done_by_target": true
+      },
+      {
+        "engineers": 6,
+        "dated_items_on_time": 3,
+        "dated_items": 4,
+        "late": [],
+        "backlog_done": "2027-06-11",
+        "done_by_target": true
+      },
+      {
+        "engineers": 8,
+        "dated_items_on_time": 3,
+        "dated_items": 4,
+        "late": [],
+        "backlog_done": "2027-05-07",
+        "done_by_target": true
+      }
+    ],
+    "smallest_team_meeting_dates": 2,
+    "smallest_team_meeting_dates_and_target": 3,
+    "plan_for": 3,
+    "plan": [
+      {
+        "id": "W02",
+        "title": "Firm-wide ownership limit of 12%",
+        "product": 1,
+        "radar": "S01",
+        "effort": 1,
+        "due": "2027-02-01",
+        "start": "2026-12-28",
+        "finish": "2027-01-01",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W01",
+        "title": "Front-running look-back to the previous trading day",
+        "product": 3,
+        "radar": "S03",
+        "effort": 3,
+        "due": "2027-01-04",
+        "start": "2026-12-28",
+        "finish": "2027-01-08",
+        "late": true,
+        "too_late_for_any_team": true
+      },
+      {
+        "id": "W05",
+        "title": "Pre-trade engine on the order management system path, desk by desk",
+        "product": 1,
+        "radar": "",
+        "effort": 26,
+        "due": null,
+        "start": "2027-01-04",
+        "finish": "2027-03-05",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W06",
+        "title": "Reporting factory controls live: reconciliation, monitors, timeliness, LEI watch",
+        "product": 4,
+        "radar": "",
+        "effort": 16,
+        "due": null,
+        "start": "2027-03-08",
+        "finish": "2027-04-16",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W03",
+        "title": "Form SHO monthly short-position report (new control)",
+        "product": 2,
+        "radar": "R02",
+        "effort": 20,
+        "due": "2028-01-02",
+        "start": "2027-04-12",
+        "finish": "2027-05-28",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W04",
+        "title": "UK transaction reporting under PS26/15: data mapping, scope and controls (the engine's vendor ships the format)",
+        "product": 4,
+        "radar": "R10",
+        "effort": 16,
+        "due": "2028-04-03",
+        "start": "2027-05-31",
+        "finish": "2027-07-09",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W07",
+        "title": "Corporate-actions calendar and vendor reconciliation in production",
+        "product": 2,
+        "radar": "",
+        "effort": 10,
+        "due": null,
+        "start": "2027-07-05",
+        "finish": "2027-08-06",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W08",
+        "title": "Personal-trading decision service: declared accounts, broker feeds, shadow month",
+        "product": 6,
+        "radar": "",
+        "effort": 14,
+        "due": null,
+        "start": "2027-07-12",
+        "finish": "2027-09-03",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W09",
+        "title": "Surveillance calibrated on the harness; completeness checks live",
+        "product": 3,
+        "radar": "",
+        "effort": 8,
+        "due": null,
+        "start": "2027-08-30",
+        "finish": "2027-09-24",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W10",
+        "title": "Radar backfill and a parallel quarter",
+        "product": 5,
+        "radar": "",
+        "effort": 6,
+        "due": null,
+        "start": "2027-09-06",
+        "finish": "2027-10-08",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W11",
+        "title": "EMIR and fund reporting reconciled on the factory pattern",
+        "product": 4,
+        "radar": "",
+        "effort": 12,
+        "due": null,
+        "start": "2027-09-27",
+        "finish": "2027-10-29",
+        "late": false,
+        "too_late_for_any_team": false
+      },
+      {
+        "id": "W12",
+        "title": "Model-backed regulatory extractor measured on the corpus",
+        "product": 5,
+        "radar": "",
+        "effort": 4,
+        "due": null,
+        "start": "2027-11-01",
+        "finish": "2027-11-26",
+        "late": false,
+        "too_late_for_any_team": false
+      }
+    ]
+  },
+  "environment": {
+    "package_version": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "cpus": 2,
+    "model_endpoint_configured": false
+  }
+}

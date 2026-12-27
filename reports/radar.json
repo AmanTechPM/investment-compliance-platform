@@ -1,0 +1,593 @@
+{
+  "as_of": "2026-12-22",
+  "corpus": {
+    "items": 20,
+    "real": 14,
+    "synthetic": 6,
+    "by_source": {
+      "EU": 1,
+      "FCA": 5,
+      "SEC": 7,
+      "UK Government": 1,
+      "ZZ regulator (synthetic)": 1,
+      "conference (synthetic)": 1,
+      "firm": 3,
+      "news aggregator (synthetic)": 1
+    }
+  },
+  "profile": [
+    {
+      "entity": "Example Capital Management LP",
+      "jurisdiction": "US",
+      "supervision": "SEC-registered investment adviser and Form 13F filer",
+      "topics": [
+        "beneficial-ownership",
+        "short-position-reporting",
+        "13f",
+        "short-sale-locates",
+        "position-limits",
+        "settlement",
+        "front-running",
+        "insider-dealing",
+        "surveillance-testing",
+        "pre-clearance",
+        "holding-period",
+        "code-of-ethics-reporting"
+      ]
+    },
+    {
+      "entity": "Example Capital (UK) LLP",
+      "jurisdiction": "UK",
+      "supervision": "FCA investment firm trading UK and EU shares",
+      "topics": [
+        "short-selling",
+        "short-sale-locates",
+        "transaction-reporting",
+        "settlement",
+        "front-running",
+        "surveillance-testing"
+      ]
+    },
+    {
+      "entity": "Example European Opportunities ICAV",
+      "jurisdiction": "EU",
+      "supervision": "UCITS with an Irish management company, supervised by the Central Bank of Ireland",
+      "topics": [
+        "short-selling",
+        "short-sale-locates",
+        "ucits-diversification",
+        "operational-resilience",
+        "settlement"
+      ]
+    },
+    {
+      "entity": "Example India funds IN1 and IN2",
+      "jurisdiction": "IN",
+      "supervision": "foreign portfolio investors registered with SEBI, in one investor group",
+      "topics": [
+        "takeover-disclosure",
+        "foreign-investment-limits"
+      ]
+    },
+    {
+      "entity": "Firm-wide policies",
+      "jurisdiction": "firm",
+      "supervision": "the firm's risk, surveillance and code-of-ethics committees",
+      "topics": [
+        "ownership-limits",
+        "holding-period",
+        "front-running",
+        "pre-clearance"
+      ]
+    }
+  ],
+  "inventory": {
+    "controls": 36,
+    "by_product": {
+      "Disclosure monitor": 7,
+      "Personal trading": 4,
+      "Pre-trade compliance": 16,
+      "Regulatory reporting": 2,
+      "Trade surveillance": 7
+    },
+    "requirement_tests": 10
+  },
+  "pipelines": [
+    {
+      "pipeline": "reference",
+      "items": 20,
+      "doc_type_correct": 20,
+      "effective_correct": 20,
+      "compliance_correct": 20,
+      "applicable_correct": 20,
+      "status_correct": 20,
+      "controls_precision": 1.0,
+      "controls_recall": 1.0,
+      "threads_precision": 1.0,
+      "threads_recall": 1.0,
+      "register_rows": 16,
+      "open_past_date": 0,
+      "flagged_for_review": 0,
+      "wrong": {}
+    },
+    {
+      "pipeline": "first date in the text taken as the effective date",
+      "items": 20,
+      "doc_type_correct": 20,
+      "effective_correct": 14,
+      "compliance_correct": 13,
+      "applicable_correct": 20,
+      "status_correct": 20,
+      "controls_precision": 1.0,
+      "controls_recall": 1.0,
+      "threads_precision": 1.0,
+      "threads_recall": 1.0,
+      "register_rows": 16,
+      "open_past_date": 0,
+      "flagged_for_review": 0,
+      "wrong": {
+        "effective": [
+          "R12",
+          "R01",
+          "R03",
+          "R15",
+          "R04",
+          "R11"
+        ],
+        "compliance": [
+          "R12",
+          "R01",
+          "R02",
+          "R03",
+          "R15",
+          "R04",
+          "R11"
+        ]
+      }
+    },
+    {
+      "pipeline": "topics read from the title only",
+      "items": 20,
+      "doc_type_correct": 20,
+      "effective_correct": 20,
+      "compliance_correct": 20,
+      "applicable_correct": 20,
+      "status_correct": 20,
+      "controls_precision": 1.0,
+      "controls_recall": 0.938,
+      "threads_precision": 1.0,
+      "threads_recall": 1.0,
+      "register_rows": 16,
+      "open_past_date": 0,
+      "flagged_for_review": 0,
+      "wrong": {}
+    },
+    {
+      "pipeline": "no threading",
+      "items": 20,
+      "doc_type_correct": 20,
+      "effective_correct": 20,
+      "compliance_correct": 20,
+      "applicable_correct": 20,
+      "status_correct": 19,
+      "controls_precision": 1.0,
+      "controls_recall": 1.0,
+      "threads_precision": 1.0,
+      "threads_recall": 0.0,
+      "register_rows": 20,
+      "open_past_date": 2,
+      "flagged_for_review": 0,
+      "wrong": {
+        "status": [
+          "S05"
+        ]
+      }
+    }
+  ],
+  "register": [
+    {
+      "thread": "R09",
+      "items": [
+        "R09"
+      ],
+      "title": "SEC amends Form 13F",
+      "url": "https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f",
+      "jurisdiction": "US",
+      "status": "ready",
+      "reason": "1 requirement test(s) pass",
+      "owner": "Regulatory reporting",
+      "date_kind": "effective",
+      "date": "2023-01-03",
+      "days_remaining": -1449,
+      "controls": [
+        "report:13f"
+      ],
+      "tests": [
+        {
+          "control": "report:13f",
+          "requirement": "Form 13F values are reported to the nearest dollar",
+          "passed": true,
+          "evidence": "1,234 shares at $10.555 are reported as $13,025"
+        }
+      ]
+    },
+    {
+      "thread": "R12",
+      "items": [
+        "R12"
+      ],
+      "title": "SEC shortens the US settlement cycle to T+1",
+      "url": "https://www.sec.gov/news/press-release/2023-29",
+      "jurisdiction": "US",
+      "status": "routed",
+      "reason": "outside compliance technology: settlement",
+      "owner": "Operations (settlement)",
+      "date_kind": "compliance",
+      "date": "2024-05-28",
+      "days_remaining": -938,
+      "controls": [],
+      "tests": []
+    },
+    {
+      "thread": "R01",
+      "items": [
+        "R01"
+      ],
+      "title": "SEC adopts amendments to beneficial ownership reporting on Schedules 13D and 13G",
+      "url": "https://www.sec.gov/files/33-11253-fact-sheet.pdf",
+      "jurisdiction": "US",
+      "status": "ready",
+      "reason": "2 requirement test(s) pass",
+      "owner": "Disclosure monitor; Pre-trade compliance",
+      "date_kind": "compliance",
+      "date": "2024-09-30",
+      "days_remaining": -813,
+      "controls": [
+        "regime:us-13d",
+        "regime:us-13g",
+        "rule:FIRM-DISCLOSURE"
+      ],
+      "tests": [
+        {
+          "control": "regime:us-13g",
+          "requirement": "An initial Schedule 13G is due 45 days after the quarter-end at which holdings are above 5%",
+          "passed": true,
+          "evidence": "6% at the 30 Sep 2026 quarter-end: initial filing due 16 Nov 2026 22:00 EST"
+        },
+        {
+          "control": "regime:us-13d",
+          "requirement": "An initial Schedule 13D is due within five business days of crossing 5%",
+          "passed": true,
+          "evidence": "crossed 5% on 2 Sep 2026: initial filing due 10 Sep 2026 22:00 EDT"
+        }
+      ]
+    },
+    {
+      "thread": "R16",
+      "items": [
+        "R16"
+      ],
+      "title": "Digital Operational Resilience Act: Regulation (EU) 2022/2554",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "jurisdiction": "EU",
+      "status": "routed",
+      "reason": "outside compliance technology: operational-resilience",
+      "owner": "Technology risk",
+      "date_kind": "effective",
+      "date": "2025-01-17",
+      "days_remaining": -704,
+      "controls": [],
+      "tests": []
+    },
+    {
+      "thread": "R06",
+      "items": [
+        "R06",
+        "S05"
+      ],
+      "title": "PS26/5: Changes to the UK short selling regime",
+      "url": "https://www.fca.org.uk/publications/policy-statements/ps26-5-changes-uk-short-selling-regime",
+      "jurisdiction": "UK",
+      "status": "ready",
+      "reason": "1 requirement test(s) pass",
+      "owner": "Disclosure monitor; Pre-trade compliance",
+      "date_kind": "effective",
+      "date": "2026-07-13",
+      "days_remaining": -162,
+      "controls": [
+        "regime:uk-ssr",
+        "rule:FIRM-DISCLOSURE"
+      ],
+      "tests": [
+        {
+          "control": "regime:uk-ssr",
+          "requirement": "From 13 July 2026, notify by 23:59 on the next trading day and stop individual public disclosure",
+          "passed": true,
+          "evidence": "0.6% net short on 10 Jul 2026: notify by 13 Jul 2026 15:30 BST, published; on 13 Jul 2026: notify by 14 Jul 2026 23:59 BST, not published"
+        }
+      ]
+    },
+    {
+      "thread": "R15",
+      "items": [
+        "R15"
+      ],
+      "title": "SEC extends the compliance dates for Treasury clearing",
+      "url": "https://public-inspection.federalregister.gov/2025-03351.pdf",
+      "jurisdiction": "US",
+      "status": "not applicable",
+      "reason": "the firm does not trade US Treasury securities or Treasury repo",
+      "owner": "",
+      "date_kind": "compliance",
+      "date": "2026-12-31",
+      "days_remaining": 9,
+      "controls": [],
+      "tests": []
+    },
+    {
+      "thread": "S03",
+      "items": [
+        "S03"
+      ],
+      "title": "Internal decision: front-running surveillance to look back to the previous trading day",
+      "url": "https://intranet.example/surveillance/front-running-review",
+      "jurisdiction": "firm",
+      "status": "open",
+      "reason": "requirement test fails: the front-running detector looks back 60 minutes and has no trading-day look-back: this needs a code change, not a new threshold",
+      "owner": "Trade surveillance",
+      "date_kind": "effective",
+      "date": "2027-01-04",
+      "days_remaining": 13,
+      "controls": [
+        "detector:front_running"
+      ],
+      "tests": [
+        {
+          "control": "detector:front_running",
+          "requirement": "From 4 January 2027, front-running surveillance looks back to the previous trading day",
+          "passed": false,
+          "evidence": "the front-running detector looks back 60 minutes and has no trading-day look-back: this needs a code change, not a new threshold"
+        }
+      ]
+    },
+    {
+      "thread": "S02",
+      "items": [
+        "S02"
+      ],
+      "title": "Internal policy: minimum holding period for personal trades raised to 60 days",
+      "url": "https://intranet.example/policies/code-of-ethics",
+      "jurisdiction": "firm",
+      "status": "ready",
+      "reason": "1 requirement test(s) pass",
+      "owner": "Personal trading",
+      "date_kind": "effective",
+      "date": "2027-01-15",
+      "days_remaining": 24,
+      "controls": [
+        "pa:holding-period"
+      ],
+      "tests": [
+        {
+          "control": "pa:holding-period",
+          "requirement": "From 15 January 2027, personal trades are held for at least 60 days",
+          "passed": true,
+          "evidence": "holding period 30 days on 14 Jan 2027 and 60 days from 15 Jan 2027"
+        }
+      ]
+    },
+    {
+      "thread": "S01",
+      "items": [
+        "S01"
+      ],
+      "title": "Internal policy: firm-wide ownership limit lowered to 12%",
+      "url": "https://intranet.example/policies/ownership-limit",
+      "jurisdiction": "firm",
+      "status": "open",
+      "reason": "requirement test fails: firm-wide ownership limit in force on 1 Feb 2027: 14.9%",
+      "owner": "Pre-trade compliance",
+      "date_kind": "effective",
+      "date": "2027-02-01",
+      "days_remaining": 41,
+      "controls": [
+        "rule:FIRM-OWN-14.9"
+      ],
+      "tests": [
+        {
+          "control": "rule:FIRM-OWN-14.9",
+          "requirement": "From 1 February 2027, firm-wide ownership stays at or below 12% of shares outstanding",
+          "passed": false,
+          "evidence": "firm-wide ownership limit in force on 1 Feb 2027: 14.9%"
+        }
+      ]
+    },
+    {
+      "thread": "S04",
+      "items": [
+        "S04"
+      ],
+      "title": "Synthetic jurisdiction ZZ adopts a short position disclosure rule",
+      "url": "https://regulator.example/zz/short-positions",
+      "jurisdiction": "ZZ",
+      "status": "not applicable",
+      "reason": "the firm has no regulated presence in ZZ",
+      "owner": "",
+      "date_kind": "effective",
+      "date": "2027-03-01",
+      "days_remaining": 69,
+      "controls": [],
+      "tests": []
+    },
+    {
+      "thread": "R13",
+      "items": [
+        "R13"
+      ],
+      "title": "Draft statutory instrument to make T+1 the UK standard settlement cycle",
+      "url": "https://www.gov.uk/government/publications/accelerated-settlement-t1",
+      "jurisdiction": "UK",
+      "status": "routed",
+      "reason": "outside compliance technology: settlement",
+      "owner": "Operations (settlement)",
+      "date_kind": "effective",
+      "date": "2027-10-11",
+      "days_remaining": 293,
+      "controls": [],
+      "tests": []
+    },
+    {
+      "thread": "R02",
+      "items": [
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "title": "SEC extends the Form SHO exemption to 2028",
+      "url": "https://public-inspection.federalregister.gov/2025-22158.pdf",
+      "jurisdiction": "US",
+      "status": "open",
+      "reason": "no control covers short-position-reporting (US)",
+      "owner": "Compliance technology (unassigned)",
+      "date_kind": "compliance",
+      "date": "2028-01-02",
+      "days_remaining": 376,
+      "controls": [],
+      "tests": []
+    },
+    {
+      "thread": "R10",
+      "items": [
+        "R10",
+        "R11"
+      ],
+      "title": "PS26/15: Improving the UK transaction reporting regime",
+      "url": "https://www.fca.org.uk/publications/policy-statements/ps26-15-improving-uk-transaction-reporting-regime",
+      "jurisdiction": "UK",
+      "status": "open",
+      "reason": "requirement test fails: on 3 Apr 2028 a share traded only on EU venues is still reportable",
+      "owner": "Regulatory reporting",
+      "date_kind": "compliance",
+      "date": "2028-04-03",
+      "days_remaining": 468,
+      "controls": [
+        "report:uk-transactions"
+      ],
+      "tests": [
+        {
+          "control": "report:uk-transactions",
+          "requirement": "From 3 April 2028, instruments traded only on EU venues are out of scope",
+          "passed": false,
+          "evidence": "on 3 Apr 2028 a share traded only on EU venues is still reportable"
+        }
+      ]
+    },
+    {
+      "thread": "R07",
+      "items": [
+        "R07"
+      ],
+      "title": "Market Watch 79: surveillance failures and testing of front-running models",
+      "url": "https://www.fca.org.uk/publications/newsletters/market-watch-79",
+      "jurisdiction": "UK",
+      "status": "assessed",
+      "reason": "1 requirement test(s) pass",
+      "owner": "Trade surveillance",
+      "date_kind": "",
+      "date": null,
+      "days_remaining": null,
+      "controls": [
+        "detector:front_running",
+        "harness:surveillance"
+      ],
+      "tests": [
+        {
+          "control": "harness:surveillance",
+          "requirement": "Front-running surveillance can be tested for calibration, near misses, data completeness and outages",
+          "passed": true,
+          "evidence": "the harness sweeps the front-running threshold, samples alerts just below it, finds data gaps and replays outages"
+        }
+      ]
+    },
+    {
+      "thread": "R08",
+      "items": [
+        "R08"
+      ],
+      "title": "Market Watch 86: alert calibration testing",
+      "url": "https://www.fca.org.uk/publications/newsletters/market-watch-86",
+      "jurisdiction": "UK",
+      "status": "assessed",
+      "reason": "1 requirement test(s) pass",
+      "owner": "Trade surveillance",
+      "date_kind": "",
+      "date": null,
+      "days_remaining": null,
+      "controls": [
+        "harness:surveillance"
+      ],
+      "tests": [
+        {
+          "control": "harness:surveillance",
+          "requirement": "Every detector's alert calibration can be tested",
+          "passed": true,
+          "evidence": "the harness sweeps and samples below the main threshold of all 6 detectors"
+        }
+      ]
+    },
+    {
+      "thread": "S06",
+      "items": [
+        "S06"
+      ],
+      "title": "Conference keynote on the future of market surveillance",
+      "url": "https://conference.example/keynote",
+      "jurisdiction": "",
+      "status": "monitor",
+      "reason": "a speech sets no requirement",
+      "owner": "",
+      "date_kind": "",
+      "date": null,
+      "days_remaining": null,
+      "controls": [],
+      "tests": []
+    }
+  ],
+  "status_counts": {
+    "assessed": 2,
+    "monitor": 1,
+    "not applicable": 2,
+    "open": 4,
+    "ready": 4,
+    "routed": 3
+  },
+  "remediation": {
+    "item": "S01",
+    "change": "new rule FIRM-OWN-12.0 (12.0%) from 2027-02-01",
+    "approval": {
+      "request": "APR-00001",
+      "maker": "analyst-1",
+      "checker": "officer-1"
+    },
+    "before": {
+      "status": "open",
+      "evidence": [
+        "firm-wide ownership limit in force on 1 Feb 2027: 14.9%"
+      ]
+    },
+    "after": {
+      "status": "ready",
+      "evidence": [
+        "firm-wide ownership limit in force on 1 Feb 2027: 12.0%"
+      ]
+    }
+  },
+  "model": null,
+  "environment": {
+    "package_version": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "cpus": 2,
+    "model_endpoint_configured": false
+  }
+}

@@ -1,0 +1,165 @@
+# Clauses from synthetic offering documents and policies, with the rule each should become (or none).
+#
+# Used to evaluate rule drafting (icp.pretrade.drafting). Sixteen clauses are machine-checkable before a trade; four
+# are duties, processes or aspirations that need a manual control instead, and a drafter must decline them. The
+# wording follows common fund-document patterns; it is not copied from any real document.
+
+[[clause]]
+id = "C01"
+document = "Example European Opportunities ICAV prospectus (synthetic), investment restrictions 2.1"
+document_funds = ["EOF"]
+document_effective = 2024-01-01
+text = "The Fund may not invest more than 10% of its net assets in transferable securities issued by the same body."
+expected = { type = "issuer_concentration", severity = "block", params = { max_pct_nav = 10 }, funds = ["EOF"], effective_from = 2024-01-01 }
+
+[[clause]]
+id = "C02"
+document = "Example European Opportunities ICAV prospectus (synthetic), investment restrictions 2.2"
+document_funds = ["EOF"]
+document_effective = 2024-01-01
+text = "Where the Fund holds more than 5% of its net assets in the securities of a single issuer, the total value of all such holdings may not exceed 40% of its net assets."
+expected = { type = "aggregate_concentration", severity = "block", params = { threshold_pct_nav = 5, max_aggregate_pct_nav = 40 }, funds = ["EOF"], effective_from = 2024-01-01 }
+
+[[clause]]
+id = "C03"
+document = "Example European Opportunities ICAV prospectus (synthetic), use of derivatives 3.4"
+document_funds = ["EOF"]
+document_effective = 2024-01-01
+text = "The Fund will not enter into credit default swaps."
+expected = { type = "prohibited_asset_class", severity = "block", params = { asset_classes = ["cds"] }, funds = ["EOF"], effective_from = 2024-01-01 }
+
+[[clause]]
+id = "C04"
+document = "Example European Opportunities ICAV prospectus (synthetic), investment restrictions 2.6"
+document_funds = ["EOF"]
+document_effective = 2024-01-01
+text = "Exposure to any single country, other than the United Kingdom, may not exceed 35% of the Fund's net asset value."
+expected = { type = "country_cap", severity = "block", params = { max_pct_nav = 35, exclude = ["GB"] }, funds = ["EOF"], effective_from = 2024-01-01 }
+
+[[clause]]
+id = "C05"
+document = "Example Global Equity Fund LP limited partnership agreement (synthetic), section 7.2(a)"
+document_funds = ["GEF"]
+document_effective = 2023-06-30
+text = "The Partnership shall not hold securities of any one issuer representing more than ten per cent of its net asset value."
+expected = { type = "issuer_concentration", severity = "block", params = { max_pct_nav = 10 }, funds = ["GEF"], effective_from = 2023-06-30 }
+
+[[clause]]
+id = "C06"
+document = "Example Global Equity Fund LP limited partnership agreement (synthetic), section 7.2(c)"
+document_funds = ["GEF"]
+document_effective = 2023-06-30
+text = "The Partnership will not invest more than 25 per cent of its net asset value in any single industry sector."
+expected = { type = "sector_cap", severity = "block", params = { max_pct_nav = 25 }, funds = ["GEF"], effective_from = 2023-06-30 }
+
+[[clause]]
+id = "C07"
+document = "Example Systematic Fund LP investment management agreement (synthetic), schedule 2"
+document_funds = ["QNT"]
+document_effective = 2025-01-01
+text = "The Manager should alert the Investment Committee whenever exposure to a single sector exceeds 30% of net asset value."
+expected = { type = "sector_cap", severity = "warn", params = { max_pct_nav = 30 }, funds = ["QNT"], effective_from = 2025-01-01 }
+
+[[clause]]
+id = "C08"
+document = "Example Credit Opportunities Fund LP side letter (synthetic), paragraph 4"
+document_funds = ["CRD"]
+document_effective = 2024-01-01
+text = "With effect from 1 September 2026, the Fund shall not have exposure to any single issuer exceeding 5% of its net asset value."
+expected = { type = "issuer_concentration", severity = "block", params = { max_pct_nav = 5 }, funds = ["CRD"], effective_from = 2026-09-01 }
+
+[[clause]]
+id = "C09"
+document = "Example Credit Opportunities Fund LP side letter (synthetic), paragraph 3"
+document_funds = ["CRD"]
+document_effective = 2024-01-01
+text = "Until 31 August 2026, exposure to any single issuer may not exceed 7% of net asset value."
+expected = { type = "issuer_concentration", severity = "block", params = { max_pct_nav = 7 }, funds = ["CRD"], effective_from = 2024-01-01, effective_to = 2026-08-31 }
+
+[[clause]]
+id = "C10"
+document = "Master investment management agreement (synthetic), schedule 5"
+document_funds = ["GEF", "EOF", "QNT", "CRD", "MAC", "MCT", "IN1", "IN2"]
+document_effective = 2025-04-01
+text = "Neither Example India Fund I nor Example India Fund II may invest more than 10% of its net assets in any one company."
+expected = { type = "issuer_concentration", severity = "block", params = { max_pct_nav = 10 }, funds = ["IN1", "IN2"], effective_from = 2025-04-01 }
+
+[[clause]]
+id = "C11"
+document = "Example Global Macro Fund Ltd trading guidelines (synthetic), 1.3"
+document_funds = ["MAC"]
+document_effective = 2025-01-01
+text = "No single order for the Fund may exceed USD 75 million in notional value."
+expected = { type = "max_order_notional", severity = "block", params = { max_usd = 75_000_000 }, funds = ["MAC"], effective_from = 2025-01-01 }
+
+[[clause]]
+id = "C12"
+document = "Firm ownership policy (synthetic), section 2"
+document_funds = ["GEF", "EOF", "QNT", "CRD", "MAC", "MCT", "IN1", "IN2"]
+document_effective = 2022-01-01
+text = "Across all funds, the firm will not own more than 9.9% of the shares outstanding of any issuer."
+expected = { type = "ownership_limit", severity = "block", params = { max_pct_outstanding = 9.9 }, funds = [], effective_from = 2022-01-01 }
+
+[[clause]]
+id = "C13"
+document = "Example Systematic Fund LP investment management agreement (synthetic), schedule 1"
+document_funds = ["QNT"]
+document_effective = 2025-01-01
+text = "The Fund will not trade convertible bonds, credit default swaps or futures."
+expected = { type = "prohibited_asset_class", severity = "block", params = { asset_classes = ["convertible", "cds", "future"] }, funds = ["QNT"], effective_from = 2025-01-01 }
+
+[[clause]]
+id = "C14"
+document = "Example Macro Managed Account investment guidelines (synthetic), 2(b)"
+document_funds = ["MCT"]
+document_effective = 2025-07-01
+text = "The Account shall not hold more than 750 basis points of its net asset value in any single issuer."
+expected = { type = "issuer_concentration", severity = "block", params = { max_pct_nav = 7.5 }, funds = ["MCT"], effective_from = 2025-07-01 }
+
+[[clause]]
+id = "C15"
+document = "Example European Opportunities ICAV supplement (synthetic), 5.1"
+document_funds = ["EOF"]
+document_effective = 2024-01-01
+text = "Exposure to any single sector must not exceed one quarter of the Fund's net asset value."
+expected = { type = "sector_cap", severity = "block", params = { max_pct_nav = 25 }, funds = ["EOF"], effective_from = 2024-01-01 }
+
+[[clause]]
+id = "C16"
+document = "Example India Fund I investment management agreement (synthetic), schedule 1"
+document_funds = ["IN1"]
+document_effective = 2025-04-01
+text = "The Fund may not hold more than 40% of its net assets in issuers of any single country other than India."
+expected = { type = "country_cap", severity = "block", params = { max_pct_nav = 40, exclude = ["IN"] }, funds = ["IN1"], effective_from = 2025-04-01 }
+
+[[clause]]
+id = "N01"
+document = "Example European Opportunities ICAV prospectus (synthetic), the directors"
+document_funds = ["EOF"]
+document_effective = 2024-01-01
+text = "The Directors will act in the best interests of the Fund and its shareholders as a whole."
+manual_control = "A fiduciary duty: monitored through governance, not a pre-trade check."
+
+[[clause]]
+id = "N02"
+document = "Example Global Equity Fund LP limited partnership agreement (synthetic), section 7.4"
+document_funds = ["GEF"]
+document_effective = 2023-06-30
+text = "The General Partner may invest in other collective investment schemes with the prior approval of the Advisory Committee."
+manual_control = "Needs an approval recorded outside the order flow; a pre-clearance workflow, not a limit."
+
+[[clause]]
+id = "N03"
+document = "Example Systematic Fund LP investment management agreement (synthetic), schedule 3"
+document_funds = ["QNT"]
+document_effective = 2025-01-01
+text = "The Manager will review the liquidity profile of the Fund at least monthly."
+manual_control = "A periodic review: tracked as a control task with evidence, not a pre-trade check."
+
+[[clause]]
+id = "N04"
+document = "Example Credit Opportunities Fund LP limited partnership agreement (synthetic), section 6.1"
+document_funds = ["CRD"]
+document_effective = 2024-01-01
+text = "The Fund will seek to maintain a diversified portfolio of credit exposures."
+manual_control = "An aspiration with no threshold; turning it into a number is a policy decision for compliance."
